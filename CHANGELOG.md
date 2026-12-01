@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.4.1
+
 - Fix: while subtitles are created from the audio, the progress no longer stretches over the list and pushes the first subtitles down.
 
 ## 2.4.0
