@@ -381,6 +381,8 @@
 
 .progress-band.band,
 .progress-band.flush {
+  /* Stacked over a list or a panel's body: its own height, never the room left. */
+  flex: none;
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   background: var(--bg-raised);
