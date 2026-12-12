@@ -7,7 +7,8 @@
   height: 28px;
   padding: 0 8px;
   background: var(--bg-app);
-  border: 1px solid var(--field-border);
+  /* Quiet: its icon and its word already say it's a field. */
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-m);
   color: var(--text-muted);
   width: 160px;
@@ -15,7 +16,6 @@
 
 .search:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .search input {
@@ -61,7 +61,8 @@
 
 /* Inside the row: the list would cut it. */
 .row:focus-visible {
-  outline-offset: -2px;
+  outline-width: 1px;
+  outline-offset: -1px;
 }
 
 .row:hover {
@@ -203,7 +204,6 @@ button.cue-n:hover {
 .row textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .row-warn {

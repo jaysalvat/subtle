@@ -7,7 +7,7 @@
 - **The whole keyboard**: reach any button with Tab, press it with Space or Enter. Tab stays inside the open window, and closing a window or a menu puts you back where you were.
 - Screen readers know the list and the timeline: which subtitle is selected, its number, time and text. ↑ ↓ go from one to the next.
 - Fields are easier to see, above all the one you're typing in.
-- Tooltips show with the keyboard too, when Tab reaches a button.
+- Tooltips show with the keyboard too, when you stop on an icon.
 - Single-key shortcuts (S, M, B…) can be switched off (Settings › General), for voice control or to avoid slips.
 - Screen readers are told the subtitles' language, so they can read them in the right voice.
 - Less motion when your system asks for it.

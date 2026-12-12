@@ -161,7 +161,8 @@
 .menu-item:hover:not(:disabled),
 .menu-item:focus-visible {
   background: var(--bg-panel);
-  outline-offset: -2px;
+  outline-width: 1px;
+  outline-offset: -1px;
 }
 
 .menu-section {

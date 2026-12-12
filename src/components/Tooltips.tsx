@@ -2,7 +2,7 @@
  * Our own tooltips, for every `title` in the app (the browser's are slow, small and hard to read).
  * Mounted once: on hover, the element's `title` is set aside (so the browser's doesn't show too) and
  * put back when the pointer leaves. Shown after a short wait, at once when moving from one to the
- * next, and when Tab reaches an element (its `title` stays then, for screen readers); above the element, below when there's no room, kept inside the window. A click, a key, a
+ * next, and when Tab rests on a button that is only an icon (its `title` stays then, for screen readers); above the element, below when there's no room, kept inside the window. A click, a key, a
  * scroll or the wheel hides it. Remove the component and the browser's tooltips come back.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -11,6 +11,8 @@ import { focusByTab } from '../focus';
 import { WithKeys } from './Keys';
 
 const WAIT_MS = 350;
+/** With the keyboard: only when you stop on it, never while tabbing through. */
+const FOCUS_WAIT_MS = 800;
 /** Moving to the next one within this time: no wait. */
 const WARM_MS = 400;
 const GAP = 6;
@@ -59,22 +61,23 @@ export function Tooltips() {
       found.removeAttribute('title');
       point(found, text);
     };
-    const point = (found: HTMLElement, text: string) => {
+    const point = (found: HTMLElement, text: string, byFocus = false) => {
       target = found;
       const show = () => {
         if (target !== found || !found.isConnected) return;
         shown = true;
         setTip({ text, box: found.getBoundingClientRect() });
       };
-      if (performance.now() - hiddenAt < WARM_MS) show();
-      else timer = window.setTimeout(show, WAIT_MS);
+      if (!byFocus && performance.now() - hiddenAt < WARM_MS) show();
+      else timer = window.setTimeout(show, byFocus ? FOCUS_WAIT_MS : WAIT_MS);
     };
     const focused = (e: FocusEvent) => {
       const found = e.target as HTMLElement;
       if (!focusByTab() || found === target) return;
       hide();
       const text = found.getAttribute?.('title');
-      if (text?.trim()) point(found, text);
+      // A button with words says what it does already.
+      if (text?.trim() && !found.textContent?.trim()) point(found, text, true);
     };
     const out = (e: PointerEvent) => {
       if (target && !target.contains(e.relatedTarget as Node | null)) hide();
