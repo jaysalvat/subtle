@@ -82,6 +82,8 @@ export const en = {
   welcome: {
     open: 'About Subtle Studio',
     title: 'Welcome to Subtle Studio',
+    /** The product's tagline: the same in every language. */
+    tagline: 'Subtitles, done right.',
     text: 'Edit, sync, check and translate subtitles with the film playing. It all runs in your browser: your film stays on your computer. AI helps when you ask for it.',
     watch: 'Watch the film',
     demo: 'Try the demo',

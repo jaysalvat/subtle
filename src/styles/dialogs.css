@@ -497,6 +497,20 @@ textarea.input {
 }
 
 /* Welcome: the presentation film, its picture first. */
+.welcome-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+}
+
+.welcome-lead {
+  margin: 0 0 4px;
+  color: var(--text-strong);
+  font-size: var(--fs-l);
+  font-weight: 600;
+}
+
 .welcome-text {
   margin: 0;
 }

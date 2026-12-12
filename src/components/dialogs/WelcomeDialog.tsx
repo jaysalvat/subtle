@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { t } from '../../i18n';
 import { demoCredit, hasDemo, openDemo, promo, stopDemo, useDemo } from '../../store/demo';
 import { useApp } from '../../store/store';
-import { Play } from '../Icons';
+import { Logo, Play } from '../Icons';
 import { ProgressBand } from '../Progress';
 import { Dialog } from './Dialog';
 
@@ -20,6 +20,12 @@ export function WelcomeDialog() {
   return (
     <Dialog
       title={tw.title}
+      heading={
+        <span className="welcome-brand">
+          <Logo size={32} />
+          {t.app}
+        </span>
+      }
       onClose={close}
       footer={
         <>
@@ -34,7 +40,10 @@ export function WelcomeDialog() {
         </>
       }
     >
-      <p className="welcome-text">{tw.text}</p>
+      <div>
+        <p className="welcome-lead">{tw.tagline}</p>
+        <p className="welcome-text">{tw.text}</p>
+      </div>
       {promo &&
         (playing ? (
           <video className="welcome-film" src={promo.video} poster={promo.picture} crossOrigin="anonymous" controls autoPlay playsInline>

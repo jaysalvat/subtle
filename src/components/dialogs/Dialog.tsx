@@ -12,6 +12,7 @@ import type { Cue } from '../../lib/types';
 
 export function Dialog({
   title,
+  heading,
   children,
   footer,
   wide,
@@ -21,6 +22,8 @@ export function Dialog({
   alert,
 }: {
   title: string;
+  /** Shown instead of the title (the logo and name of the welcome window); the title still names the window. */
+  heading?: ReactNode;
   /** Warnings / good news (Alert), first in the body, under the title. */
   alert?: ReactNode;
   children: ReactNode;
@@ -61,7 +64,7 @@ export function Dialog({
         }}
       >
         <div className="dialog-head">
-          <h2>{title}</h2>
+          <h2>{heading ?? title}</h2>
           <span className="spacer" />
           <button className="icon-btn" aria-label={t.common.close} onClick={onClose}>
             <CloseX />

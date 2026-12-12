@@ -87,6 +87,7 @@ export const fr: Translation = {
   welcome: {
     open: 'À propos de Subtle Studio',
     title: 'Bienvenue dans Subtle Studio',
+    tagline: 'Subtitles, done right.',
     text: 'Modifiez, synchronisez, vérifiez et traduisez des sous-titres avec le film sous les yeux. Tout se passe dans votre navigateur : votre film reste sur votre ordinateur. L’IA aide quand vous le demandez.',
     watch: 'Voir le film',
     demo: 'Essayer la démo',
