@@ -30,6 +30,13 @@
   box-shadow: var(--shadow-menu);
 }
 
+/* The top bar's long menus scroll rather than run off a low window. */
+.menu-list.wide,
+.menu-list.bookmarks-list {
+  max-height: calc(100vh - var(--topbar-h) - 8px);
+  overflow-y: auto;
+}
+
 /* Wide menu (Tools): sections side by side, a line between the columns. */
 .menu-list.wide {
   flex-direction: row;

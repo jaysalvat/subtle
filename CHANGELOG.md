@@ -4,8 +4,12 @@
 
 ### New
 
-- **Try the demo**: a short film and its subtitles, a few mistakes included, open in one click. Nothing to prepare.
+- **Try the demo**: a short film and its subtitles, a few mistakes included, open in one click, from the start screen or Tools › File. Nothing to prepare.
 - A welcome window on your first visit, with the film that shows the app around. The name in the top bar opens it again.
+
+### Also
+
+- On a small screen, the Tools menu scrolls instead of running off the bottom.
 
 ## 2.4.1
 
