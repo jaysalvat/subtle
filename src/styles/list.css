@@ -7,10 +7,15 @@
   height: 28px;
   padding: 0 8px;
   background: var(--bg-app);
-  border: 1px solid var(--border);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius-m);
   color: var(--text-muted);
   width: 160px;
+}
+
+.search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .search input {
@@ -47,6 +52,16 @@
   padding: 10px 14px;
   border-bottom: 1px solid var(--border-soft);
   cursor: default;
+}
+
+/* A click focuses them too: the outline is for the keyboard (src/focus.ts). */
+:root:not([data-by-tab]) :is(.row, .block):focus-visible {
+  outline: none;
+}
+
+/* Inside the row: the list would cut it. */
+.row:focus-visible {
+  outline-offset: -2px;
 }
 
 .row:hover {
@@ -176,7 +191,7 @@ button.cue-n:hover {
   margin: 4px 0 0 38px;
   resize: none;
   background: var(--bg-app);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius-s);
   color: var(--text);
   font-size: var(--fs-l);
@@ -187,7 +202,8 @@ button.cue-n:hover {
 
 .row textarea:focus {
   outline: none;
-  border-color: var(--accent-soft-border);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .row-warn {

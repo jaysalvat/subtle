@@ -9,6 +9,7 @@ import { TopBar } from './components/TopBar';
 import { Player } from './components/Player';
 import { CueList } from './components/CueList';
 import { focusField } from './store/caret';
+import { pressesButton } from './focus';
 import { Timeline } from './components/Timeline';
 import { Dialogs } from './components/Dialogs';
 import { editField, NON_MODAL, useApp } from './store/store';
@@ -113,6 +114,8 @@ function useShortcuts() {
         player.toggle();
         return;
       }
+      // A button reached with Tab: Space and Enter press it.
+      if (pressesButton(e)) return;
       // The Projects page: the editor's keys are off (Escape closes it, ProjectsPage).
       if (isTyping(e) || (st.dialog && !NON_MODAL.includes(st.dialog)) || useProjects.getState().pageOpen) return;
       // Side panels preview changes without history: undo / redo there is theirs.

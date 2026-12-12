@@ -368,6 +368,7 @@ export const fr: Translation = {
   },
   timeline: {
     title: 'Timeline',
+    blocks: 'Sous-titres sur la timeline',
     snap: 'Magnétisme (⌥ pendant le glisser : désactivé)',
     actions: 'Actions',
     zoom: 'Zoom',

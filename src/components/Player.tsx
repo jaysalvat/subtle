@@ -149,7 +149,7 @@ function Scrubber() {
       className="scrubber"
       ref={barRef}
       role="slider"
-      tabIndex={-1}
+      tabIndex={0}
       aria-label={t.player.seek}
       aria-valuemin={0}
       aria-valuemax={Math.round(total)}
