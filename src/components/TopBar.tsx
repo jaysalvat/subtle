@@ -5,6 +5,7 @@ import { middleEllipsis } from '../lib/filename';
 import { audit, profileFromSettings } from '../lib/audit';
 import { hasColour } from '../lib/colour';
 import { removeAllColours } from '../actions';
+import { hasDemo, openDemo } from '../store/demo';
 import { useShortenRequest } from '../store/shorten';
 import { canSaveInPlace, isDirty, pickSubtitleFile, pickVideoFile, reopenVideo, saveFile } from '../store/file';
 import { FEATURES } from '../features';
@@ -55,10 +56,10 @@ export function TopBar() {
 
   return (
     <header className="topbar">
-      <div className="brand">
+      <button className="brand" title={t.welcome.open} onClick={() => open('welcome')}>
         <Logo />
         {t.app}
-      </div>
+      </button>
       <button className="btn toggle" aria-pressed={pageOpen} title={t.projects.pageHint} onClick={() => showProjects(!pageOpen)}>
         <ProjectsIcon /> {t.projects.page}
       </button>
@@ -120,7 +121,7 @@ export function TopBar() {
           disabled={!(has || video) || creating}
           items={sortInSections(
             [
-              // Sections: Quality, Timing, Text, File; in each, A to Z in the app's language.
+              // Sections: Quality, Timing, Demo, Text, File; in each, A to Z in the app's language.
               { section: t.tools.sections.quality, label: t.tools.quality, hint: t.tools.qualityHint, disabled: !has, onSelect: () => open('quality') },
               {
                 section: t.tools.sections.timing,
@@ -136,6 +137,8 @@ export function TopBar() {
               { label: t.tools.fps, hint: t.tools.fpsHint, disabled: !has, onSelect: () => open('fps') },
               { label: t.tools.minDuration, hint: t.tools.minDurationHint, disabled: !has, onSelect: () => open('minDuration') },
               { label: t.tools.spaceOut, hint: t.tools.spaceOutHint, disabled: !has, onSelect: () => open('spaceOut') },
+              // Only where the build gives a demo (store/demo.ts). After Timing: the left column has the room.
+              ...(hasDemo ? [{ section: t.tools.sections.demo, label: t.welcome.demo, hint: t.welcome.demoMenuHint, onSelect: () => void openDemo() }] : []),
               { section: t.tools.sections.text, label: t.tools.cleanHi, hint: t.tools.cleanHiHint, disabled: !has, onSelect: () => open('hi') },
               { label: t.tools.balance, hint: t.tools.balanceHint, disabled: !has, onSelect: () => open('balance') },
               { label: t.tools.punctuation, hint: t.tools.punctuationHint, disabled: !has, onSelect: () => open('punctuation') },

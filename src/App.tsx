@@ -18,6 +18,7 @@ import { SupportBanner } from './components/SupportBanner';
 import { initProjects, useProjects } from './store/projects';
 import { handleLaunchFiles, registerServiceWorker } from './store/install';
 import { player } from './store/playback';
+import { welcome } from './store/demo';
 import './store/selectionFollow';
 import { toggleLoop } from './store/loop';
 import {
@@ -276,7 +277,10 @@ export default function App() {
   const pageOpen = useProjects((s) => s.pageOpen);
   useEffect(() => {
     // Files Subtle was opened with (installed app) come after the last project is restored.
-    void initProjects().then(() => handleLaunchFiles((f, h) => void openDroppedFile(f, h)));
+    void initProjects().then(() => {
+      handleLaunchFiles((f, h) => void openDroppedFile(f, h));
+      welcome();
+    });
     registerServiceWorker();
   }, []);
 

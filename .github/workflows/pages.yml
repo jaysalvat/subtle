@@ -30,6 +30,11 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: ${{ vars.BASE_PATH || '/app/' }}
+          # The demo and the presentation film (.env.example): nothing set, nothing shown.
+          VITE_DEMO_VIDEO: ${{ vars.VITE_DEMO_VIDEO }}
+          VITE_DEMO_SUBTITLES: ${{ vars.VITE_DEMO_SUBTITLES }}
+          VITE_DEMO_CREDIT: ${{ vars.VITE_DEMO_CREDIT }}
+          VITE_PROMO_VIDEO: ${{ vars.VITE_PROMO_VIDEO }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

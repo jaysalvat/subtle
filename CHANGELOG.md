@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### New
+
+- **Try the demo**: a short film and its subtitles, a few mistakes included, open in one click, from the start screen or the Tools menu. Nothing to prepare.
+- A welcome window until your first project, with the film that shows the app around. The name in the top bar opens it again.
+
+### Also
+
+- On a small screen, the Tools menu scrolls instead of running off the bottom.
+
 ## 2.4.1
 
 - Fix: while subtitles are created from the audio, the progress no longer stretches over the list and pushes the first subtitles down.
