@@ -205,3 +205,33 @@ kbd.key {
   line-height: 1.35;
   vertical-align: 1px;
 }
+
+/* Read by screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Less motion asked for in the system: everything moves at once. Only the spinner still turns, in
+   steps (it says work goes on); the welcome window's own rule is in dialogs.css. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .tooltip {
+    animation: none;
+  }
+
+  .spinner {
+    animation: spin 2s steps(8) infinite !important;
+  }
+}

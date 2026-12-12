@@ -11,7 +11,7 @@ import { isTop } from '../lib/position';
 import { fpsLabel } from '../lib/fps';
 import { formatTimecode, parseUserTime } from '../lib/time';
 import { player, usePlayback } from '../store/playback';
-import { useApp } from '../store/store';
+import { sourceLangOf, targetLangOf, useApp } from '../store/store';
 import { goToBookmark } from '../actions';
 import { LoopButton, TransportButtons } from './TransportButtons';
 
@@ -80,6 +80,8 @@ function Overlay() {
   const display = useApp((s) => s.display);
   const idx = usePlayback((s) => (cues ? cueAt(cues, s.time) : -1));
   const frameRef = useRef<HTMLParagraphElement>(null);
+  const sourceLang = useApp(sourceLangOf);
+  const targetLang = useApp(targetLangOf);
   if (!cues || idx < 0) return null;
   const c = cues[idx];
   const src = renderCueText(c.text);
@@ -87,8 +89,12 @@ function Overlay() {
   const tgt = showTarget ? renderCueText(c.target ?? '') : null;
   return (
     <p ref={frameRef} className={`overlay ${isTop(c) ? 'top' : 'bottom'}`} style={{ fontSize: 'clamp(14px, 2.6vw, 30px)' }}>
-      {translation && display === 'both' && <span className="src">{src.nodes}</span>}
-      {showTarget ? tgt!.nodes : src.nodes}
+      {translation && display === 'both' && (
+        <span className="src" lang={sourceLang}>
+          {src.nodes}
+        </span>
+      )}
+      <span lang={showTarget ? targetLang : sourceLang}>{showTarget ? tgt!.nodes : src.nodes}</span>
     </p>
   );
 }

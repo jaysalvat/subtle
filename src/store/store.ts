@@ -840,6 +840,10 @@ window.addEventListener('popstate', () => {
   history.pushState({ subtleStay: true }, '');
 });
 
+/** The subtitles' languages, for `lang` on their text (screen readers); '' when not known. */
+export const sourceLangOf = (s: AppState) => s.translation?.sourceLang ?? s.doc?.lang ?? '';
+export const targetLangOf = (s: AppState) => s.translation?.targetLang ?? '';
+
 /** The side tools and checks work on: the language edited while translating (else everything as is). */
 export const toolSide = (s: Pick<AppState, 'translation' | 'editSide'>): EditSide => (s.translation ? s.editSide : 'target');
 /** The field typed in: the edited language's while translating, else the text. */

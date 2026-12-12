@@ -187,9 +187,17 @@
 }
 
 .badge-btn {
+  position: relative;
   border: 0;
   cursor: pointer;
   white-space: nowrap;
+}
+
+/* A small pill, but at least 24 px to aim at. */
+.badge-btn::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
 }
 
 .badge-btn:hover,

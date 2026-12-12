@@ -2,11 +2,12 @@
  * Our own tooltips, for every `title` in the app (the browser's are slow, small and hard to read).
  * Mounted once: on hover, the element's `title` is set aside (so the browser's doesn't show too) and
  * put back when the pointer leaves. Shown after a short wait, at once when moving from one to the
- * next; above the element, below when there's no room, kept inside the window. A click, a key, a
+ * next, and when Tab reaches an element (its `title` stays then, for screen readers); above the element, below when there's no room, kept inside the window. A click, a key, a
  * scroll or the wheel hides it. Remove the component and the browser's tooltips come back.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { focusByTab } from '../focus';
 import { WithKeys } from './Keys';
 
 const WAIT_MS = 350;
@@ -54,9 +55,12 @@ export function Tooltips() {
       if (!found) return;
       const text = found.getAttribute('title') ?? found.dataset.tip ?? '';
       if (!text.trim()) return;
-      target = found;
       found.dataset.tip = text;
       found.removeAttribute('title');
+      point(found, text);
+    };
+    const point = (found: HTMLElement, text: string) => {
+      target = found;
       const show = () => {
         if (target !== found || !found.isConnected) return;
         shown = true;
@@ -65,12 +69,21 @@ export function Tooltips() {
       if (performance.now() - hiddenAt < WARM_MS) show();
       else timer = window.setTimeout(show, WAIT_MS);
     };
+    const focused = (e: FocusEvent) => {
+      const found = e.target as HTMLElement;
+      if (!focusByTab() || found === target) return;
+      hide();
+      const text = found.getAttribute?.('title');
+      if (text?.trim()) point(found, text);
+    };
     const out = (e: PointerEvent) => {
       if (target && !target.contains(e.relatedTarget as Node | null)) hide();
     };
 
     document.addEventListener('pointerover', over);
     document.addEventListener('pointerout', out);
+    document.addEventListener('focusin', focused);
+    document.addEventListener('focusout', hide);
     document.addEventListener('pointerdown', hide, true);
     document.addEventListener('keydown', hide, true);
     document.addEventListener('wheel', hide, { capture: true, passive: true });
@@ -80,6 +93,8 @@ export function Tooltips() {
       hide();
       document.removeEventListener('pointerover', over);
       document.removeEventListener('pointerout', out);
+      document.removeEventListener('focusin', focused);
+      document.removeEventListener('focusout', hide);
       document.removeEventListener('pointerdown', hide, true);
       document.removeEventListener('keydown', hide, true);
       document.removeEventListener('wheel', hide, true);

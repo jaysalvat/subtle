@@ -405,6 +405,7 @@ export const es: Translation = {
     open: 'Atajos de teclado (?)',
     close: 'Cerrar',
     note: 'Desactivados mientras escribes.',
+    singleKeysOff: 'Atajos de una sola tecla desactivados (Ajustes › General).',
     or: 'o',
     groups: [
       {
@@ -529,6 +530,8 @@ export const es: Translation = {
     restoreDefaults: 'Restablecer valores predeterminados',
     language: 'Idioma',
     sounds: 'Reproducir sonidos',
+    singleKeys: 'Atajos de una sola tecla',
+    singleKeysHint: 'S, M, B, 1–9… Espacio, Intro y las flechas funcionan siempre.',
     proMode: 'Modo Pro',
     proModeHint: 'Muestra las herramientas avanzadas: color de los subtítulos.',
     soundsHint: 'Al terminar una tarea larga, y con los mensajes.',

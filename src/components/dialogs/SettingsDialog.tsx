@@ -524,6 +524,7 @@ export function InstallSetting() {
   const offer = useInstall((s) => s.offer);
   const installed = useInstall((s) => s.installed);
   const sounds = useApp((s) => s.settings.sounds);
+  const singleKeys = useApp((s) => s.settings.singleKeys);
   const proMode = useApp((s) => s.settings.proMode);
   const ti = t.install;
   return (
@@ -556,6 +557,14 @@ export function InstallSetting() {
           {t.settings.sounds}
           <br />
           <span className="note">{t.settings.soundsHint}</span>
+        </span>
+      </label>
+      <label className="check">
+        <input type="checkbox" checked={singleKeys} onChange={(e) => useApp.getState().setSettings({ singleKeys: e.target.checked })} />
+        <span>
+          {t.settings.singleKeys}
+          <br />
+          <span className="note">{t.settings.singleKeysHint}</span>
         </span>
       </label>
       <label className="check">

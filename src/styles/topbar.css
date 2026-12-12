@@ -77,6 +77,15 @@
   max-width: 260px;
 }
 
+/* At least 24 px to aim at; the outline inside, the bar would cut it. */
+.chips .chip-btn {
+  min-height: 24px;
+}
+
+.chips .chip-btn:focus-visible {
+  outline-offset: -2px;
+}
+
 .chip.missing {
   border: 1px dashed var(--accent-soft-border);
   background: transparent;
