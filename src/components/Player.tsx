@@ -313,7 +313,6 @@ function StripSlot() {
 export function Player() {
   const videoUrl = useApp((s) => s.videoUrl);
   const expectedVideo = useApp((s) => s.expectedVideo);
-  const hasDoc = useApp((s) => !!s.doc);
   const videoHandle = useApp((s) => s.videoHandle);
   const loadVideo = useApp((s) => s.loadVideoFile);
   const setVideoDuration = useApp((s) => s.setVideoDuration);
@@ -410,17 +409,18 @@ export function Player() {
           ) : (
             <span className="hint">{expectedVideo ? t.drop.expected(middleEllipsis(expectedVideo.name, 40)) : t.drop.videoHint}</span>
           )}
-          {hasDemo && (expectedVideo ? isDemoVideo(expectedVideo.name) && !videoHandle : !hasDoc) && (
+          {/* The demo project after a reload: its film again. Trying the demo is elsewhere (welcome window, Tools). */}
+          {hasDemo && expectedVideo && isDemoVideo(expectedVideo.name) && !videoHandle && (
             <button
               className="btn"
               onClick={(e) => {
                 // Not the zone's own file picker.
                 e.preventDefault();
                 e.stopPropagation();
-                void openDemo(!!expectedVideo);
+                void openDemo(true);
               }}
             >
-              {expectedVideo ? t.drop.reopen(middleEllipsis(expectedVideo.name, 40)) : t.welcome.demo}
+              {t.drop.reopen(middleEllipsis(expectedVideo.name, 40))}
             </button>
           )}
         </DropZone>
