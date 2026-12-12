@@ -22,8 +22,11 @@ export function WelcomeDialog() {
       title={tw.title}
       heading={
         <span className="welcome-brand">
-          <Logo size={32} />
-          {t.app}
+          <Logo size={42} />
+          <span>
+            {t.app}
+            <span className="welcome-tagline">{tw.tagline}</span>
+          </span>
         </span>
       }
       onClose={close}
@@ -40,10 +43,7 @@ export function WelcomeDialog() {
         </>
       }
     >
-      <div>
-        <p className="welcome-lead">{tw.tagline}</p>
-        <p className="welcome-text">{tw.text}</p>
-      </div>
+      <p className="welcome-text">{tw.text}</p>
       {promo &&
         (playing ? (
           <video className="welcome-film" src={promo.video} poster={promo.picture} crossOrigin="anonymous" controls autoPlay playsInline>

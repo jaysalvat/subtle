@@ -500,15 +500,17 @@ textarea.input {
 .welcome-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-size: 20px;
+  line-height: 1.2;
 }
 
-.welcome-lead {
-  margin: 0 0 4px;
-  color: var(--text-strong);
-  font-size: var(--fs-l);
-  font-weight: 600;
+.welcome-tagline {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-m);
+  font-weight: 400;
+  opacity: 0.65;
 }
 
 .welcome-text {
