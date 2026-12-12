@@ -7,18 +7,25 @@ import { Logo, Play } from '../Icons';
 import { ProgressBand } from '../Progress';
 import { Dialog } from './Dialog';
 
+/** As long as the leaving animation in dialogs.css. */
+const LEAVE_MS = 160;
+
 export function WelcomeDialog() {
   const loading = useDemo((s) => s.loading);
   const hasDoc = useApp((s) => !!s.doc);
   const [playing, setPlaying] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const tw = t.welcome;
   const close = () => {
     stopDemo();
-    useApp.getState().openDialog(null);
+    // It shrinks away first (LEAVE_MS, .welcome.leaving); another window opened meanwhile stays.
+    setLeaving(true);
+    setTimeout(() => useApp.getState().dialog === 'welcome' && useApp.getState().openDialog(null), LEAVE_MS);
   };
 
   return (
     <Dialog
+      className={`welcome ${leaving ? 'leaving' : ''}`}
       title={tw.title}
       heading={
         <span className="welcome-brand">
