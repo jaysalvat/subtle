@@ -48,10 +48,15 @@ export function ProgressBadge({ text, frac, startedAt, className = '' }: { text:
   const now = useNow(startedAt !== undefined && frac !== undefined);
   const left = startedAt !== undefined && frac !== undefined ? timeLeft(startedAt, now, frac, 1) : null;
   return (
-    <span className={`progress-badge ${className}`} role="status">
+    <span className={`progress-badge ${className}`}>
       <Spinner />
-      {text}
-      {frac !== undefined && <span className="badge-pct tnum">{Math.round(frac * 100)} %</span>}
+      {/* Only the text is announced: the % and the time left change all the time. */}
+      <span role="status">{text}</span>
+      {frac !== undefined && (
+        <span className="badge-pct tnum" role="progressbar" aria-label={text} aria-valuenow={Math.round(frac * 100)}>
+          {Math.round(frac * 100)} %
+        </span>
+      )}
       {left !== null && <span className="tnum">· {formatLeft(left)}</span>}
     </span>
   );
@@ -63,10 +68,11 @@ export function ProgressBand({ title, done, total, show = 'count', startedAt, on
   const left = startedAt !== undefined ? timeLeft(startedAt, now, done, total) : null;
   const count = typeof show === 'object' ? show.text : show === 'percent' ? `${Math.round(frac * 100)} %` : t.progress.of(done, total);
   return (
-    <div className={`progress-band ${variant}`} role="status">
+    <div className={`progress-band ${variant}`}>
       <div className="progress-head">
         <Spinner />
-        <strong>{title}</strong>
+        {/* Only the title is announced: the count and the time left change all the time. */}
+        <strong role="status">{title}</strong>
         <span className="spacer" />
         {onStop && (
           <button className="btn sm" onClick={onStop}>
@@ -75,7 +81,7 @@ export function ProgressBand({ title, done, total, show = 'count', startedAt, on
         )}
       </div>
       <div className="progress-line">
-        <div className="bar">
+        <div className="bar" role="progressbar" aria-label={title} aria-valuenow={Math.round(frac * 100)} aria-valuetext={count}>
           <div style={{ width: `${Math.max(2, frac * 100)}%` }} />
         </div>
         <span className="tnum muted">

@@ -18,7 +18,7 @@ import { showProjects, useProjects } from '../../store/projects';
 import { FEATURES } from '../../features';
 import { ComboBox } from '../ComboBox';
 import { NumberInput } from '../NumberInput';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { t } from '../../i18n';
 import { AiPill } from '../Pill';
 import { listModels } from '../../mt/models';
@@ -167,15 +167,24 @@ export function SettingsDialog() {
       }
     >
       {
-        <div className="tabs" role="tablist">
+        <div className="tabs" role="tablist" aria-label={t.tools.settings} onKeyDown={moveTab}>
           {(FEATURES.translation ? (['general', 'translation', 'storage', 'credits'] as const) : (['general', 'storage', 'credits'] as const)).map((id) => (
-            <button key={id} role="tab" className="tab" aria-selected={tab === id} onClick={() => setTab(id)}>
+            <button
+              key={id}
+              id={`settings-tab-${id}`}
+              role="tab"
+              className="tab"
+              aria-selected={tab === id}
+              aria-controls="settings-panel"
+              tabIndex={tab === id ? 0 : -1}
+              onClick={() => setTab(id)}
+            >
               {t.settings.tabs[id]}
             </button>
           ))}
         </div>
       }
-      <div className="settings-body">
+      <div className="settings-body" id="settings-panel" role="tabpanel" aria-labelledby={`settings-tab-${tab}`}>
         {tab === 'general' ? (
           <>
             <InstallSetting />
@@ -517,6 +526,18 @@ export function ModelPicker({ provider }: { provider: AiProvider }) {
       {state === 'idle' && provider === 'local' && list?.length === 0 && <Alert>{a.noLocalModel}</Alert>}
     </>
   );
+}
+
+/** ← → Home End on the tabs: go to one and open it (Tab stops on the open one only). */
+function moveTab(e: KeyboardEvent<HTMLElement>) {
+  const tabs = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[role=tab]'));
+  const i = tabs.indexOf(e.target as HTMLElement);
+  const last = tabs.length - 1;
+  const to = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+  if (i < 0 || to === undefined) return;
+  e.preventDefault();
+  tabs[to].focus();
+  tabs[to].click();
 }
 
 /** Settings › App: install Subtle (Chrome's offer on a button), or how to, or that it is. */
