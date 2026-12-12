@@ -121,7 +121,7 @@ export function TopBar() {
           disabled={!(has || video) || creating}
           items={sortInSections(
             [
-              // Sections: Quality, Timing, Text, File; in each, A to Z in the app's language.
+              // Sections: Quality, Timing, Demo, Text, File; in each, A to Z in the app's language.
               { section: t.tools.sections.quality, label: t.tools.quality, hint: t.tools.qualityHint, disabled: !has, onSelect: () => open('quality') },
               {
                 section: t.tools.sections.timing,
@@ -137,6 +137,8 @@ export function TopBar() {
               { label: t.tools.fps, hint: t.tools.fpsHint, disabled: !has, onSelect: () => open('fps') },
               { label: t.tools.minDuration, hint: t.tools.minDurationHint, disabled: !has, onSelect: () => open('minDuration') },
               { label: t.tools.spaceOut, hint: t.tools.spaceOutHint, disabled: !has, onSelect: () => open('spaceOut') },
+              // Only where the build gives a demo (store/demo.ts). After Timing: the left column has the room.
+              ...(hasDemo ? [{ section: t.tools.sections.demo, label: t.welcome.demo, hint: t.welcome.demoMenuHint, onSelect: () => void openDemo() }] : []),
               { section: t.tools.sections.text, label: t.tools.cleanHi, hint: t.tools.cleanHiHint, disabled: !has, onSelect: () => open('hi') },
               { label: t.tools.balance, hint: t.tools.balanceHint, disabled: !has, onSelect: () => open('balance') },
               { label: t.tools.punctuation, hint: t.tools.punctuationHint, disabled: !has, onSelect: () => open('punctuation') },
@@ -204,8 +206,6 @@ export function TopBar() {
                 disabled: !video || !decodes,
                 onSelect: () => open('stt'),
               },
-              // Only where the build gives a demo (store/demo.ts).
-              ...(hasDemo ? [{ label: t.welcome.demo, hint: t.welcome.demoMenuHint, onSelect: () => void openDemo() }] : []),
             ],
             uiLanguage,
           )}

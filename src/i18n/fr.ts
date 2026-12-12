@@ -58,7 +58,7 @@ export const fr: Translation = {
     punctuation: 'Corriger la ponctuation',
     punctuationHint: 'Espaces, guillemets, points de suspension',
     replace: 'Rechercher et remplacer',
-    sections: { quality: 'Qualité', timing: 'Temps', text: 'Texte', file: 'Fichier' },
+    sections: { quality: 'Qualité', timing: 'Temps', text: 'Texte', file: 'Fichier', demo: 'Démo' },
     quality: 'Vérifier la qualité',
     qualityHint: 'Selon Netflix, Prime… avec corrections',
     replaceHint: 'Un mot, partout',

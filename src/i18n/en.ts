@@ -53,7 +53,7 @@ export const en = {
     punctuation: 'Fix punctuation',
     punctuationHint: 'Spaces, quotes, ellipsis',
     replace: 'Find and replace',
-    sections: { quality: 'Quality', timing: 'Timing', text: 'Text', file: 'File' },
+    sections: { quality: 'Quality', timing: 'Timing', text: 'Text', file: 'File', demo: 'Demo' },
     quality: 'Check quality',
     qualityHint: 'Against Netflix, Prime… with fixes',
     replaceHint: 'A word, everywhere',
