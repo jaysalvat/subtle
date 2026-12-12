@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.5.0
+
 ### New
 
 - **Try the demo**: a short film and its subtitles, a few mistakes included, open in one click, from the start screen or the Tools menu. Nothing to prepare.
