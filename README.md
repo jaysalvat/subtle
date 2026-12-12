@@ -70,6 +70,8 @@ npm run build        # production build in dist/ (a static site: serve it anywhe
 npm run preview      # serve dist/ (the offline app only works from a production build)
 ```
 
+The demo and the presentation film of the welcome window aren't in the repository: give their addresses in build variables (see [.env.example](.env.example)), or leave them out.
+
 | Script           |                                         |
 | ---------------- | --------------------------------------- |
 | `npm test`       | unit tests (Vitest) of the core library |

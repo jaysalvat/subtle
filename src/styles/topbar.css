@@ -21,6 +21,13 @@
 }
 
 .brand {
+  padding: 4px 6px;
+  margin: 0 -6px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
   display: flex;
   flex: none;
   align-items: center;
@@ -29,6 +36,10 @@
   font-size: var(--fs-l);
   /* "Subtle Studio" on one line: the file chips give way first. */
   white-space: nowrap;
+}
+
+.brand:hover {
+  background: var(--hover);
 }
 
 .chips {

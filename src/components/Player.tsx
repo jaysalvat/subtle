@@ -1,3 +1,4 @@
+import { hasDemo, isDemoVideo, openDemo } from '../store/demo';
 import { ProgressBadge, Spinner } from './Progress';
 import { SidePanel } from './SidePanel';
 import { normColour } from '../lib/colour';
@@ -306,6 +307,7 @@ function StripSlot() {
 export function Player() {
   const videoUrl = useApp((s) => s.videoUrl);
   const expectedVideo = useApp((s) => s.expectedVideo);
+  const hasDoc = useApp((s) => !!s.doc);
   const videoHandle = useApp((s) => s.videoHandle);
   const loadVideo = useApp((s) => s.loadVideoFile);
   const setVideoDuration = useApp((s) => s.setVideoDuration);
@@ -401,6 +403,19 @@ export function Player() {
             </>
           ) : (
             <span className="hint">{expectedVideo ? t.drop.expected(middleEllipsis(expectedVideo.name, 40)) : t.drop.videoHint}</span>
+          )}
+          {hasDemo && (expectedVideo ? isDemoVideo(expectedVideo.name) && !videoHandle : !hasDoc) && (
+            <button
+              className="btn"
+              onClick={(e) => {
+                // Not the zone's own file picker.
+                e.preventDefault();
+                e.stopPropagation();
+                void openDemo(!!expectedVideo);
+              }}
+            >
+              {expectedVideo ? t.drop.reopen(middleEllipsis(expectedVideo.name, 40)) : t.welcome.demo}
+            </button>
           )}
         </DropZone>
       )}

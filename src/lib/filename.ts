@@ -38,3 +38,13 @@ export function middleEllipsis(name: string, max = 32): string {
   const tail = Math.min(name.length - ext.length, Math.ceil((room - ext.length) * 0.4)) + ext.length;
   return `${name.slice(0, room - tail)}…${name.slice(name.length - tail)}`;
 }
+
+/** The file's name in an address: ".../v1/My%20Film.mp4?x" → "My Film.mp4". */
+export function nameFromUrl(url: string): string {
+  const last = url.split(/[?#]/)[0].split('/').pop() ?? '';
+  try {
+    return decodeURIComponent(last);
+  } catch {
+    return last;
+  }
+}

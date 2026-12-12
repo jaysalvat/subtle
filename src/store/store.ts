@@ -48,6 +48,7 @@ export type DialogName =
   | 'review'
   | 'filmSubs'
   | 'support'
+  | 'welcome'
   | 'retranslate'
   | 'checkTranslation';
 /** Side panels that keep the video and keyboard shortcuts usable. */

@@ -18,6 +18,7 @@ import { SignPanel } from './SignPanel';
 import { MinDurationPanel } from './MinDurationPanel';
 import { SyncTwoPanel } from './SyncTwoPanel';
 import { ShiftPanel } from './ShiftPanel';
+import { WelcomeDialog } from './dialogs/WelcomeDialog';
 import { RetranslateDialog, TranslateDialog } from './dialogs/TranslateDialog';
 
 export function Dialogs() {
@@ -30,6 +31,7 @@ export function Dialogs() {
   if (dialog === 'filmSubs') return <FilmSubsDialog />;
   if (dialog === 'zipSubs') return <ZipSubsDialog />;
   if (dialog === 'support') return <SupportDialog />;
+  if (dialog === 'welcome') return <WelcomeDialog />;
   if (!hasDoc) return null;
   switch (dialog) {
     case 'shift':

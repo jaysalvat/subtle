@@ -4,6 +4,7 @@ dist
 .DS_Store
 .wrangler/
 .claude/
+.env.local
 # Local test films and files (not committed, not built)
 samples/*.mp4
 samples/*.m4a

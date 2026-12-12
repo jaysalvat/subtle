@@ -495,3 +495,61 @@ textarea.input {
   min-height: 110px;
   gap: 6px;
 }
+
+/* Welcome: the presentation film, its picture first. */
+.welcome-text {
+  margin: 0;
+}
+
+.welcome-film {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-l);
+  background: var(--video-bg);
+  overflow: hidden;
+}
+
+button.welcome-film {
+  cursor: pointer;
+}
+
+.welcome-film img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.welcome-play {
+  position: absolute;
+  inset: 0;
+  width: 56px;
+  height: 56px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  transition: transform 0.15s;
+}
+
+.welcome-film:hover .welcome-play {
+  transform: scale(1.08);
+}
+
+.welcome-caption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 8px;
+  border-radius: var(--radius-s);
+  background: var(--picture-pill-bg);
+  color: var(--on-picture);
+  font-size: var(--fs-s);
+}

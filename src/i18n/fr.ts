@@ -84,6 +84,19 @@ export const fr: Translation = {
     settings: 'Réglages',
     close: 'Fermer le projet',
   },
+  welcome: {
+    open: 'À propos de Subtle Studio',
+    title: 'Bienvenue dans Subtle Studio',
+    text: 'Modifiez, synchronisez, vérifiez et traduisez des sous-titres avec le film sous les yeux. Tout se passe dans votre navigateur : votre film reste sur votre ordinateur. L’IA aide quand vous le demandez.',
+    watch: 'Voir le film',
+    demo: 'Essayer la démo',
+    ownFiles: 'Ouvrir mes fichiers',
+    back: 'Revenir à mon projet',
+    demoHint: (credit: string | null) =>
+      `La démo : un court extrait et ses sous-titres, avec quelques erreurs à corriger.${credit ? ` Film : ${credit}.` : ''}`,
+    loading: 'Téléchargement de la démo…',
+    failed: 'La démo n’a pas pu être téléchargée. Vérifiez votre connexion.',
+  },
   drop: {
     video: 'Déposer une vidéo ici',
     videoOr: 'ou',

@@ -703,6 +703,14 @@ describe('the lines to pick from show the language edited', async () => {
   });
 });
 
+describe('a file name from an address (the demo)', async () => {
+  const { nameFromUrl } = await import('./filename');
+  it('keeps the last part, readable', () => {
+    expect(nameFromUrl('https://a.example/demo/v1/Sprite%20Fright.en.srt?x=1#y')).toBe('Sprite Fright.en.srt');
+    expect(nameFromUrl('https://a.example/100%.mp4')).toBe('100%.mp4');
+  });
+});
+
 describe('saved selections', async () => {
   const { liveIds, selectionRange } = await import('./selections');
   const cues = [cue(0, 1000, 'a', 'a'), cue(1000, 2000, 'b', 'b'), cue(2000, 3000, 'c', 'c'), cue(3000, 4000, 'd', 'd')];

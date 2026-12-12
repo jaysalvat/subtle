@@ -55,10 +55,10 @@ export function TopBar() {
 
   return (
     <header className="topbar">
-      <div className="brand">
+      <button className="brand" title={t.welcome.open} onClick={() => open('welcome')}>
         <Logo />
         {t.app}
-      </div>
+      </button>
       <button className="btn toggle" aria-pressed={pageOpen} title={t.projects.pageHint} onClick={() => showProjects(!pageOpen)}>
         <ProjectsIcon /> {t.projects.page}
       </button>

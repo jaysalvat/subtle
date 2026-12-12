@@ -79,6 +79,18 @@ export const en = {
     settings: 'Settings',
     close: 'Close project',
   },
+  welcome: {
+    open: 'About Subtle Studio',
+    title: 'Welcome to Subtle Studio',
+    text: 'Edit, sync, check and translate subtitles with the film playing. It all runs in your browser: your film stays on your computer. AI helps when you ask for it.',
+    watch: 'Watch the film',
+    demo: 'Try the demo',
+    ownFiles: 'Open my own files',
+    back: 'Back to my project',
+    demoHint: (credit: string | null) => `The demo: a short film and its subtitles, with a few mistakes to fix.${credit ? ` Film: ${credit}.` : ''}`,
+    loading: 'Downloading the demo…',
+    failed: 'The demo couldn’t be downloaded. Check your connection.',
+  },
   drop: {
     video: 'Drop a video here',
     videoOr: 'or',
