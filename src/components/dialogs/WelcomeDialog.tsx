@@ -1,4 +1,4 @@
-/** First visit (and the name in the top bar): what the app is, its film, the demo or one's own files. */
+/** Until there's a project (and from the name in the top bar): what the app is, its film, the demo or one's own files. */
 import { useState } from 'react';
 import { t } from '../../i18n';
 import { demoCredit, hasDemo, openDemo, promo, stopDemo, useDemo } from '../../store/demo';

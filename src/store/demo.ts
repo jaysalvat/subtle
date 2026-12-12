@@ -78,9 +78,7 @@ export async function openDemo(filmOnly = false) {
   }
 }
 
-const SEEN_KEY = 'subtle.welcomeSeen';
-
-/** At start, once the projects are read: `?demo` in the address opens the demo; a first visit, the welcome window. */
+/** At start, once the projects are read: `?demo` in the address opens the demo; no project yet, the welcome window. */
 export function welcome() {
   const url = new URL(location.href);
   if (url.searchParams.has('demo')) {
@@ -89,13 +87,7 @@ export function welcome() {
     history.replaceState(null, '', url);
     if (hasDemo) return void openDemo();
   }
-  try {
-    const seen = localStorage.getItem(SEEN_KEY);
-    localStorage.setItem(SEEN_KEY, '1');
-    // Someone with projects knows the app: never shown to them.
-    if (seen || useProjects.getState().list.length || useApp.getState().doc || useApp.getState().dialog) return;
-    useApp.getState().openDialog('welcome');
-  } catch {
-    /* private mode: it would come back every time */
-  }
+  // At every launch until there's a project (theirs or the demo), then never by itself.
+  const st = useApp.getState();
+  if (!useProjects.getState().list.length && !st.doc && !st.dialog) st.openDialog('welcome');
 }
