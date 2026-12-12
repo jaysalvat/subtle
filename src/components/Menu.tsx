@@ -54,6 +54,7 @@ export function useCloseOutside(wrap: { current: HTMLElement | null }, open: boo
       if (e.key !== 'Escape') return;
       e.stopPropagation();
       close();
+      wrap.current?.querySelector<HTMLElement>('.menu-trigger')?.focus();
     };
     window.addEventListener('pointerdown', onDown);
     window.addEventListener('keydown', onKey, true);
@@ -86,6 +87,7 @@ export function Menu({
 }) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
   // A wide menu stays inside the window: moved back by what would stick out on either side.
   const [shift, setShift] = useState(0);
@@ -113,8 +115,13 @@ export function Menu({
     const onKey = (e: KeyboardEvent) => {
       const items = Array.from(wrap.current?.querySelectorAll<HTMLButtonElement>('[role=menuitem]:not(:disabled)') ?? []);
       const i = items.indexOf(document.activeElement as HTMLButtonElement);
-      if (e.key === 'Escape') setOpen(false);
-      else if (e.key === 'ArrowDown') items[(i + 1) % items.length]?.focus();
+      // Back on the button before the list goes; Tab goes on from there.
+      if (e.key === 'Escape' || e.key === 'Tab') {
+        setOpen(false);
+        trigger.current?.focus();
+        if (e.key === 'Tab') return;
+      }
+      if (e.key === 'ArrowDown') items[(i + 1) % items.length]?.focus();
       else if (e.key === 'ArrowUp') items[(i - 1 + items.length) % items.length]?.focus();
       else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && wrap.current?.querySelector('.menu-col')) {
         // Wide menu: the item at the same height in the next column.
@@ -125,7 +132,7 @@ export function Menu({
         const y = (document.activeElement as HTMLElement).getBoundingClientRect().top;
         const there = Array.from(next.querySelectorAll<HTMLButtonElement>('[role=menuitem]:not(:disabled)'));
         there.reduce((a, b) => (Math.abs(b.getBoundingClientRect().top - y) < Math.abs(a.getBoundingClientRect().top - y) ? b : a), there[0])?.focus();
-      } else return;
+      } else if (e.key !== 'Escape') return;
       e.preventDefault();
       e.stopPropagation();
     };
@@ -151,6 +158,8 @@ export function Menu({
       className={`menu-item ${it.danger ? 'danger' : ''}`}
       onClick={() => {
         setOpen(false);
+        // Where the focus comes back once the window it opens is closed.
+        trigger.current?.focus();
         it.onSelect();
       }}
     >
@@ -169,6 +178,7 @@ export function Menu({
   return (
     <div className="menu" ref={wrap}>
       <button
+        ref={trigger}
         className={`btn menu-trigger ${iconOnly ? 'icon-menu' : ''}`}
         aria-haspopup="menu"
         aria-expanded={open}

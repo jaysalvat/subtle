@@ -165,7 +165,7 @@ export function deleteSelected(ids: string[] = deleteTargets()) {
 export function switchEditSide(to?: 'source' | 'target') {
   const st = useApp.getState();
   if (!st.translation) return;
-  const typing = (document.activeElement as HTMLElement | null)?.closest?.('.rows .selected');
+  const typing = (document.activeElement as HTMLElement | null)?.matches?.('.rows textarea');
   const next = to ?? (st.editSide === 'target' ? 'source' : 'target');
   if (next === st.editSide) return;
   st.setEditSide(next);

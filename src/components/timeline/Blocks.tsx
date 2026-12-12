@@ -3,9 +3,11 @@
  * top; while translating they follow the player's Show menu. Subscribes to what it draws itself, so
  * the rest of the timeline doesn't redraw when a setting or the selection changes.
  */
-import { useMemo } from 'react';
+import { useMemo, useRef, type HTMLAttributes } from 'react';
+import { useFocusFollows } from '../../focus';
 import { t } from '../../i18n';
 import { isTop } from '../../lib/position';
+import { formatTimecode } from '../../lib/time';
 import { collectIssues } from '../../lib/tools';
 import { viewOf } from '../../lib/translation';
 import type { Cue } from '../../lib/types';
@@ -15,6 +17,13 @@ import { toolSide, useApp } from '../../store/store';
 import type { DragMode } from './useCueDrag';
 
 const plain = (s: string) => s.replace(/\{\\[^}]*\}|<[^>]+>/g, '');
+
+/** One block: an option of the timeline's list, its focus following the selection. */
+function Block({ only, ...rest }: { only: boolean } & HTMLAttributes<HTMLDivElement>) {
+  const ref = useRef<HTMLDivElement>(null);
+  useFocusFollows(ref, only, '.block');
+  return <div ref={ref} role="option" {...rest} />;
+}
 
 export function Blocks({
   shown,
@@ -49,8 +58,11 @@ export function Blocks({
     return m;
   }, [cues, settings, side]);
 
+  const numbers = useMemo(() => new Map(cues?.map((c, i) => [c.id, i + 1])), [cues]);
+  const tabStopId = (shown.find((c) => sel.has(c.id)) ?? shown[0])?.id;
+
   return (
-    <>
+    <div role="listbox" aria-label={t.timeline.blocks} aria-multiselectable aria-orientation="horizontal">
       <SpotGhost xOf={xOf} pps={pps} />
       {shown.map((c) => {
         const isSel = sel.has(c.id);
@@ -60,8 +72,12 @@ export function Blocks({
         const main = mode === 'source' || !hasTarget ? c.text : c.target!;
         const dim = mode !== 'source' && !hasTarget; // no translation yet: the source, faded
         return (
-          <div
+          <Block
             key={c.id}
+            only={isSel && selection.length === 1}
+            aria-selected={isSel}
+            aria-label={`#${numbers.get(c.id)} ${formatTimecode(c.start)} ${plain(main)}`}
+            tabIndex={c.id === tabStopId ? 0 : -1}
             className={`block ${isSel ? 'selected' : ''} ${isHi ? 'hi' : ''} ${issues.has(c.id) ? 'warn' : ''} ${draggingId === c.id ? 'dragging' : ''} ${isTop(c) ? 'top' : ''}`}
             style={{ left: xOf(c.start), width: Math.max(2, ((c.end - c.start) / 1000) * pps) }}
             onPointerDown={(e) => onBlockDown(e, c, 'move')}
@@ -76,10 +92,10 @@ export function Blocks({
             </span>
             <div className="handle l" onPointerDown={(e) => onBlockDown(e, c, 'start')} onPointerMove={onBlockMove} />
             <div className="handle r" onPointerDown={(e) => onBlockDown(e, c, 'end')} onPointerMove={onBlockMove} />
-          </div>
+          </Block>
         );
       })}
-    </>
+    </div>
   );
 }
 
@@ -91,7 +107,7 @@ function SpotGhost({ xOf, pps }: { xOf: (ms: number) => number; pps: number }) {
   const a = Math.min(start, now);
   const b = Math.max(start, now);
   return (
-    <div className="block spot-ghost" style={{ left: xOf(a), width: Math.max(2, ((b - a) / 1000) * pps) }} title={t.spot.live}>
+    <div className="block spot-ghost" aria-hidden style={{ left: xOf(a), width: Math.max(2, ((b - a) / 1000) * pps) }} title={t.spot.live}>
       {t.spot.live}
     </div>
   );

@@ -366,6 +366,7 @@ export const es: Translation = {
   },
   timeline: {
     title: 'Línea de tiempo',
+    blocks: 'Subtítulos en la línea de tiempo',
     snap: 'Ajuste magnético (⌥ al arrastrar: desactivado)',
     actions: 'Acciones',
     zoom: 'Zoom',

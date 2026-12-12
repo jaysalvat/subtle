@@ -56,6 +56,11 @@
   box-shadow: var(--shadow-panel);
 }
 
+/* Focused as a whole on opening: nothing to show. */
+.side-panel:focus {
+  outline: none;
+}
+
 .side-panel > .dialog-head,
 .side-panel > .dialog-foot {
   flex: none;

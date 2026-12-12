@@ -10,6 +10,7 @@ import { rememberCaret } from '../store/caret';
 import { spotTyped, useSpot } from '../store/spot';
 import { stopStt, useStt } from '../store/stt';
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { focusByTab, useFocusFollows } from '../focus';
 import { t } from '../i18n';
 import { collectIssues, cps, cueAt, nextCueIndex, type IssueKind } from '../lib/tools';
 import { formatDuration, formatTimecode } from '../lib/time';
@@ -42,7 +43,7 @@ import { SearchField } from './SearchField';
 
 function ActiveProgress({ cue }: { cue: Cue }) {
   const pct = usePlayback((s) => Math.min(100, Math.max(0, ((s.time - cue.start) / Math.max(1, cue.end - cue.start)) * 100)));
-  return <div className="row-progress" style={{ width: `${pct}%` }} />;
+  return <div className="row-progress" aria-hidden style={{ width: `${pct}%` }} />;
 }
 
 /** Textarea that keeps a local draft and commits on blur (one undo step per edit). */
@@ -74,6 +75,12 @@ function TextEditor({ cue, field }: { cue: Cue; field: 'text' | 'target' }) {
   };
   const commitRef = useRef(commit);
   commitRef.current = commit;
+  /** Out of the field: with the keyboard, back on the subtitle's row. */
+  const leave = () => {
+    const row = focusByTab() ? ref.current?.closest<HTMLElement>('.row') : null;
+    if (row) row.focus({ preventScroll: true });
+    else ref.current?.blur();
+  };
   return (
     <textarea
       ref={ref}
@@ -102,7 +109,7 @@ function TextEditor({ cue, field }: { cue: Cue; field: 'text' | 'target' }) {
         if (useSpot.getState().typing === cue.id) {
           if (e.key === 'Enter' && !e.shiftKey && !e.metaKey && !e.ctrlKey) {
             e.preventDefault();
-            (e.target as HTMLTextAreaElement).blur();
+            leave();
             spotTyped(true);
             return;
           }
@@ -112,13 +119,13 @@ function TextEditor({ cue, field }: { cue: Cue; field: 'text' | 'target' }) {
           // Cancel: the text as it was, the field closed.
           setDraft(value);
           draftRef.current = value;
-          (e.target as HTMLTextAreaElement).blur();
+          leave();
         }
         // Enter: done (saved, the field closes, the keyboard goes back to the timeline);
         // Shift+Enter: a new line.
         if (e.key === 'Enter' && !e.shiftKey) {
           e.preventDefault();
-          (e.target as HTMLTextAreaElement).blur();
+          leave();
         }
         if (e.altKey && e.code === 'KeyT' && useApp.getState().translation) {
           // ⌥T while typing: save what's typed, then type in the other language of this subtitle.
@@ -164,6 +171,8 @@ interface RowProps {
   active: boolean;
   selected: boolean;
   single: boolean;
+  /** The one row Tab stops on (↑ ↓ go to the others). */
+  tabStop: boolean;
   issues: IssueKind[];
   translating: boolean;
   /** While translating: the language edited (the other one is shown dimmed, as a model). */
@@ -173,7 +182,9 @@ interface RowProps {
   locked: boolean;
 }
 
-const Row = memo(function Row({ cue, n, alt, active, selected, single, issues, translating, side, settings, locked }: RowProps) {
+const Row = memo(function Row({ cue, n, alt, active, selected, single, tabStop, issues, translating, side, settings, locked }: RowProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useFocusFollows(ref, selected && single, '.row');
   const select = useApp((s) => s.select);
   const field = translating ? sideField(side) : 'text';
   // The text field is open only while editing; otherwise the text shows (a click on it edits).
@@ -196,6 +207,11 @@ const Row = memo(function Row({ cue, n, alt, active, selected, single, issues, t
   const boldCue = isBold(cue.text);
   return (
     <div
+      ref={ref}
+      role="row"
+      aria-rowindex={n}
+      aria-selected={selected}
+      tabIndex={tabStop ? 0 : -1}
       className={`row ${alt ? 'alt' : ''} ${selected ? 'selected' : ''} ${active ? 'active' : ''}`}
       data-id={cue.id}
       // ⇧ / ⌘-click selects subtitles, not the page's text (the browser would select it all in between).
@@ -214,7 +230,7 @@ const Row = memo(function Row({ cue, n, alt, active, selected, single, issues, t
         }
       }}
     >
-      <div className="row-meta">
+      <div className="row-meta" role="gridcell">
         <span className="num">#{n}</span>
         <span className="tc">{formatTimecode(cue.start)}</span>
         <span className="dim">–</span>
@@ -234,32 +250,41 @@ const Row = memo(function Row({ cue, n, alt, active, selected, single, issues, t
         // Original above, translation below; the one edited in full, the other dimmed.
         <>
           {open && side === 'source' ? (
-            <TextEditor cue={cue} field="text" />
+            <div role="gridcell">
+              <TextEditor cue={cue} field="text" />
+            </div>
           ) : (
-            <div className={`row-text ${side === 'target' ? 'src' : ''} editable ${cue.text.trim() ? '' : 'empty'}`} onClick={editHere('text')}>
+            <div role="gridcell" className={`row-text ${side === 'target' ? 'src' : ''} editable ${cue.text.trim() ? '' : 'empty'}`} onClick={editHere('text')}>
               {cue.text.trim() ? renderCueText(cue.text).nodes : t.list.emptyIn(sourceName)}
             </div>
           )}
           {open && side === 'target' ? (
-            <TextEditor cue={cue} field="target" />
+            <div role="gridcell">
+              <TextEditor cue={cue} field="target" />
+            </div>
           ) : (
-            <div className={`row-text ${side === 'source' ? 'src' : ''} editable ${cue.target ? '' : 'empty'}`} onClick={editHere('target')}>
+            <div role="gridcell" className={`row-text ${side === 'source' ? 'src' : ''} editable ${cue.target ? '' : 'empty'}`} onClick={editHere('target')}>
               {cue.target ? renderCueText(cue.target).nodes : t.list.emptyTarget}
             </div>
           )}
         </>
       ) : open ? (
-        <TextEditor cue={cue} field="text" />
+        <div role="gridcell">
+          <TextEditor cue={cue} field="text" />
+        </div>
       ) : (
-        <div className={`row-text editable ${isHi ? 'hi' : ''}`} onClick={editHere('text')}>
+        <div role="gridcell" className={`row-text editable ${isHi ? 'hi' : ''}`} onClick={editHere('text')}>
           {renderCueText(cue.text).nodes}
         </div>
       )}
       {issues.filter((k) => k !== 'hi' || !isHi || !translating).length > 0 && (
-        <div className="row-warn">{issues.map((k) => issueText(k, settings)).join('. ')}</div>
+        <div className="row-warn" role="gridcell">
+          {issues.map((k) => issueText(k, settings)).join('. ')}
+        </div>
       )}
       {selected && single && (
         <div
+          role="gridcell"
           className={`row-actions ${locked ? 'locked' : ''}`}
           aria-disabled={locked || undefined}
           onClick={(e) => e.stopPropagation()}
@@ -449,6 +474,10 @@ export function CueList() {
     return () => ro.disconnect();
   }, [readView, hasCues]);
 
+  // Tab stops on the subtitle you're on, else (not drawn) on the first one drawn.
+  const drawn = visible.slice(start, end);
+  const tabStopId = drawn.some(([c]) => c.id === scrollTargetId) ? scrollTargetId : drawn[0]?.[0].id;
+
   const aim = useRef<{ id: string; block: 'center' | 'nearest'; tries: number } | null>(null);
   /** Scrolls a row into view; far away (or `instant`), jumps there and draws it at once. */
   const scrollToRow = useCallback(
@@ -517,14 +546,24 @@ export function CueList() {
       </div>
       {translation && <EditSideSwitch />}
       <SttProgress />
-      <div className="rows" ref={scroller} onWheel={() => setFollowPaused(true)} onTouchMove={() => setFollowPaused(true)} onScroll={readView}>
+      <div
+        className="rows"
+        ref={scroller}
+        role="grid"
+        aria-label={t.list.title}
+        aria-rowcount={cues.length}
+        aria-multiselectable
+        onWheel={() => setFollowPaused(true)}
+        onTouchMove={() => setFollowPaused(true)}
+        onScroll={readView}
+      >
         {visible.length === 0 && (
           <div className="no-video">
             <WithKeys text={doc.cues.length ? t.list.noMatch : t.list.noCues} />
           </div>
         )}
         {start > 0 && <div style={{ height: offsets[start] }} aria-hidden />}
-        {visible.slice(start, end).map(([c, i], k) => (
+        {drawn.map(([c, i], k) => (
           <Row
             key={c.id}
             cue={c}
@@ -533,6 +572,7 @@ export function CueList() {
             active={c.id === activeId}
             selected={sel.has(c.id)}
             single={selection.length === 1}
+            tabStop={c.id === tabStopId}
             issues={settings.showIssues ? (issues.get(c.id) ?? NO_ISSUES) : NO_ISSUES}
             translating={!!translation}
             side={side}

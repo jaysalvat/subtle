@@ -365,6 +365,7 @@ export const en = {
   },
   timeline: {
     title: 'Timeline',
+    blocks: 'Subtitles on the timeline',
     snap: 'Snap (⌥ while dragging: off)',
     actions: 'Actions',
     zoom: 'Zoom',
