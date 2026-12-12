@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.6.0
+
 ### Also
 
 - **The whole keyboard**: reach any button with Tab, press it with Space or Enter. Tab stays inside the open window, and closing a window or a menu puts you back where you were.
