@@ -149,8 +149,8 @@ function useShortcuts() {
         return;
       }
       if (mod) return;
-      // Single-key shortcuts switched off: Space, Enter, arrows, Delete and Escape stay.
-      if (!st.settings.singleKeys && e.key.length === 1 && e.key !== ' ') return;
+      // Enhanced accessibility: no shortcut on a letter, digit or sign alone (voice control, slips); Space, Enter, arrows, Delete and Escape stay.
+      if (st.settings.enhancedAccess && e.key.length === 1 && e.key !== ' ') return;
       // Spotting, while playing: Enter held = a subtitle from press to release. Paused, Enter types in
       // the selected subtitle (below).
       if (e.key === 'Enter' && usePlayback.getState().playing) {
@@ -281,6 +281,9 @@ export default function App() {
   useGlobalDrop();
   useSaveShortcut();
   const pageOpen = useProjects((s) => s.pageOpen);
+  const enhanced = useApp((s) => s.settings.enhancedAccess);
+  // For the styles (end of base.css).
+  useEffect(() => void document.documentElement.toggleAttribute('data-enhanced', enhanced), [enhanced]);
   useEffect(() => {
     // Files Subtle was opened with (installed app) come after the last project is restored.
     void initProjects().then(() => {

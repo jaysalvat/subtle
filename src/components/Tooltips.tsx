@@ -8,10 +8,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { focusByTab } from '../focus';
+import { useApp } from '../store/store';
 import { WithKeys } from './Keys';
 
 const WAIT_MS = 350;
-/** With the keyboard: only when you stop on it, never while tabbing through. */
+/** With the keyboard: only when you stop on it, never while tabbing through (WAIT_MS with enhanced accessibility). */
 const FOCUS_WAIT_MS = 800;
 /** Moving to the next one within this time: no wait. */
 const WARM_MS = 400;
@@ -22,6 +23,8 @@ interface Tip {
   text: string;
   box: DOMRect;
 }
+
+const enhanced = () => useApp.getState().settings.enhancedAccess;
 
 export function Tooltips() {
   const [tip, setTip] = useState<Tip | null>(null);
@@ -69,15 +72,15 @@ export function Tooltips() {
         setTip({ text, box: found.getBoundingClientRect() });
       };
       if (!byFocus && performance.now() - hiddenAt < WARM_MS) show();
-      else timer = window.setTimeout(show, byFocus ? FOCUS_WAIT_MS : WAIT_MS);
+      else timer = window.setTimeout(show, byFocus && !enhanced() ? FOCUS_WAIT_MS : WAIT_MS);
     };
     const focused = (e: FocusEvent) => {
       const found = e.target as HTMLElement;
       if (!focusByTab() || found === target) return;
       hide();
       const text = found.getAttribute?.('title');
-      // A button with words says what it does already.
-      if (text?.trim() && !found.textContent?.trim()) point(found, text, true);
+      // A button with words says what it does already (enhanced accessibility: shown all the same).
+      if (text?.trim() && (enhanced() || !found.textContent?.trim())) point(found, text, true);
     };
     const out = (e: PointerEvent) => {
       if (target && !target.contains(e.relatedTarget as Node | null)) hide();

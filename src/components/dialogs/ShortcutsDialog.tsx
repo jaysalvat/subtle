@@ -11,7 +11,7 @@ export const keyLabel = (k: string) =>
 
 export function ShortcutsDialog() {
   const s = t.shortcuts;
-  const singleKeys = useApp((st) => st.settings.singleKeys);
+  const enhanced = useApp((st) => st.settings.enhancedAccess);
   const [query, setQuery] = useState('');
   // What it does, or its keys ("split", "alt", "⌘"); accents and case ignored.
   const fold = (x: string) => x.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -66,7 +66,7 @@ export function ShortcutsDialog() {
           </section>
         ))}
       </div>
-      <p className="note flush">{singleKeys ? s.note : `${s.note} ${s.singleKeysOff}`}</p>
+      <p className="note flush">{enhanced ? `${s.note} ${s.singleKeysOff}` : s.note}</p>
     </Dialog>
   );
 }

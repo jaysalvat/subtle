@@ -407,7 +407,7 @@ export const fr: Translation = {
     open: 'Raccourcis clavier (?)',
     close: 'Fermer',
     note: 'Inactifs pendant la saisie.',
-    singleKeysOff: 'Raccourcis à une touche désactivés (Réglages › Général).',
+    singleKeysOff: 'Accessibilité renforcée : pas de raccourcis à une touche.',
     or: 'ou',
     groups: [
       {
@@ -532,8 +532,8 @@ export const fr: Translation = {
     restoreDefaults: 'Rétablir les valeurs par défaut',
     language: 'Langue',
     sounds: 'Jouer les sons',
-    singleKeys: 'Raccourcis à une touche',
-    singleKeysHint: 'S, M, B, 1–9… Espace, Entrée et les flèches marchent toujours.',
+    enhancedAccess: 'Accessibilité renforcée',
+    enhancedAccessHint: 'Contours plus visibles, plus d’infobulles, sans raccourcis à une touche (S, M, B…).',
     proMode: 'Mode Pro',
     proModeHint: 'Affiche les outils avancés : couleur des sous-titres.',
     soundsHint: 'À la fin des tâches longues, et avec les messages.',

@@ -8,7 +8,7 @@
 - Screen readers know the list and the timeline: which subtitle is selected, its number, time and text. ↑ ↓ go from one to the next.
 - Fields are easier to see, above all the one you're typing in.
 - Tooltips show with the keyboard too, when you stop on an icon.
-- Single-key shortcuts (S, M, B…) can be switched off (Settings › General), for voice control or to avoid slips.
+- **Enhanced accessibility** (Settings › General): bolder outlines and fields, more tooltips, and no single-key shortcuts (S, M, B…), for voice control or to avoid slips.
 - Screen readers are told the subtitles' language, so they can read them in the right voice.
 - Less motion when your system asks for it.
 - Fix: ⌥T no longer jumps to the messages while one is showing.

@@ -77,9 +77,11 @@
   max-width: 260px;
 }
 
-/* At least 24 px to aim at; the outline inside, the bar would cut it. */
+/* As tall and as round as the buttons beside them; the outline inside, the bar would cut it. */
 .chips .chip-btn {
-  min-height: 24px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-m);
 }
 
 .chips .chip-btn:focus-visible {

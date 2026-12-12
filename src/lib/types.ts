@@ -75,8 +75,8 @@ export interface Settings {
   qualityOnExport: boolean;
   /** A sound when a long job starts and when it's done (store/sounds.ts). */
   sounds: boolean;
-  /** Shortcuts on a letter, digit or sign alone (S, M, 1, ?); off for voice control, or slips (WCAG 2.1.4). */
-  singleKeys: boolean;
+  /** Enhanced accessibility: bolder outlines and fields, more tooltips, no single-key shortcuts (WCAG 2.1.4). */
+  enhancedAccess: boolean;
   /** Pro mode: the expert tools show (subtitle colours). Lite: kept and shown, not offered. */
   proMode: boolean;
   /** Sign the subtitles: the lines kept for the next files (lib/sign.ts). */
@@ -126,7 +126,7 @@ export const DEFAULT_SETTINGS: Settings = {
   spotTypeNow: true,
   qualityOnExport: true,
   sounds: true,
-  singleKeys: true,
+  enhancedAccess: false,
   proMode: false,
   panelSide: 'right',
   signatures: [],

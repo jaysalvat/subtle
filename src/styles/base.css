@@ -235,3 +235,27 @@ kbd.key {
     animation: spin 2s steps(8) infinite !important;
   }
 }
+
+/* Enhanced accessibility (Settings › General): everything above kept thin shows clearly. */
+:root[data-enhanced] {
+  --field-border: var(--text-dim);
+  --btn-border: var(--text-dim);
+
+  .search {
+    border-color: var(--field-border);
+  }
+
+  :focus-visible {
+    outline-width: 3px;
+  }
+
+  :is(.row, .menu-item, .chip-btn):focus-visible {
+    outline-offset: -3px;
+  }
+
+  :is(.input, .select, .row textarea, .bookmark-label):focus,
+  .search:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+}

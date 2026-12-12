@@ -392,7 +392,7 @@ export const en = {
     open: 'Keyboard shortcuts (?)',
     close: 'Close',
     note: 'Off while typing.',
-    singleKeysOff: 'Single-key shortcuts are off (Settings › General).',
+    singleKeysOff: 'Enhanced accessibility is on: no single-key shortcuts.',
     or: 'or',
     // Each item: alternative shortcuts (any of them works), keys of one shortcut joined with '+'.
     groups: [
@@ -518,8 +518,8 @@ export const en = {
     restoreDefaults: 'Restore defaults',
     language: 'Language',
     sounds: 'Play sounds',
-    singleKeys: 'Single-key shortcuts',
-    singleKeysHint: 'S, M, B, 1–9… Space, Enter and the arrows always work.',
+    enhancedAccess: 'Enhanced accessibility',
+    enhancedAccessHint: 'Bolder outlines, more tooltips, no single-key shortcuts (S, M, B…).',
     proMode: 'Pro mode',
     proModeHint: 'Shows the expert tools: subtitle colours.',
     soundsHint: 'When a long task is done, and with messages.',
