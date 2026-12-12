@@ -10,6 +10,8 @@
 - Tooltips show with the keyboard too, when you stop on an icon.
 - **Enhanced accessibility** (Settings › General): bolder outlines and fields, more tooltips, and no single-key shortcuts (S, M, B…), for voice control or to avoid slips.
 - Screen readers are told the subtitles' language, so they can read them in the right voice.
+- Long jobs no longer talk over your screen reader: it says what's running, and reads the progress when you ask.
+- ← → go from one tab to the next in Settings.
 - Less motion when your system asks for it.
 - Fix: ⌥T no longer jumps to the messages while one is showing.
 
