@@ -2,6 +2,7 @@
 import { SearchField } from '../SearchField';
 import { useState } from 'react';
 import { t } from '../../i18n';
+import { useApp } from '../../store/store';
 import { close, Dialog } from './Dialog';
 
 export const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
@@ -10,6 +11,7 @@ export const keyLabel = (k: string) =>
 
 export function ShortcutsDialog() {
   const s = t.shortcuts;
+  const enhanced = useApp((st) => st.settings.enhancedAccess);
   const [query, setQuery] = useState('');
   // What it does, or its keys ("split", "alt", "⌘"); accents and case ignored.
   const fold = (x: string) => x.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -64,7 +66,7 @@ export function ShortcutsDialog() {
           </section>
         ))}
       </div>
-      <p className="note flush">{s.note}</p>
+      <p className="note flush">{enhanced ? `${s.note} ${s.singleKeysOff}` : s.note}</p>
     </Dialog>
   );
 }

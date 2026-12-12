@@ -77,6 +77,17 @@
   max-width: 260px;
 }
 
+/* As tall and as round as the buttons beside them; the outline inside, the bar would cut it. */
+.chips .chip-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-m);
+}
+
+.chips .chip-btn:focus-visible {
+  outline-offset: -2px;
+}
+
 .chip.missing {
   border: 1px dashed var(--accent-soft-border);
   background: transparent;

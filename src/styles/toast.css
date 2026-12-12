@@ -1,11 +1,6 @@
 /* Messages (Sonner). */
 
 /* ---------- Toast ---------- */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    scroll-behavior: auto !important;
-  }
-}
 
 /* Messages (Sonner): neutral panel look; the tone only shows in the icon and a thin left edge. */
 [data-sonner-toaster] {

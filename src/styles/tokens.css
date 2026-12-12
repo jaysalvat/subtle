@@ -14,8 +14,8 @@
   --pill-bg: #535a63;
   /* Outline of plain buttons: clearly visible, softer than the text. */
   --btn-border: #6f7780;
-  /* Outline of fields to type in or pick from: 3:1 on every background (WCAG). */
-  --field-border: #7d858e;
+  /* Outline of fields to type in or pick from: as the buttons, 3:1 on the panels (WCAG). */
+  --field-border: var(--btn-border);
   /* Same weight for the yellow (soft accent) buttons. */
   --btn-soft-border: #8a7438;
 

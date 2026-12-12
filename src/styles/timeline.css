@@ -606,3 +606,8 @@
   background: color-mix(in srgb, var(--accent) 22%, transparent);
   pointer-events: none;
 }
+
+/* Already in yellow when selected: a thin line is enough. */
+.block:focus-visible {
+  outline-width: 1px;
+}

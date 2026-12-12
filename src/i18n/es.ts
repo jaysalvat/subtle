@@ -405,6 +405,7 @@ export const es: Translation = {
     open: 'Atajos de teclado (?)',
     close: 'Cerrar',
     note: 'Desactivados mientras escribes.',
+    singleKeysOff: 'Accesibilidad reforzada: sin atajos de una sola tecla.',
     or: 'o',
     groups: [
       {
@@ -529,6 +530,8 @@ export const es: Translation = {
     restoreDefaults: 'Restablecer valores predeterminados',
     language: 'Idioma',
     sounds: 'Reproducir sonidos',
+    enhancedAccess: 'Accesibilidad reforzada',
+    enhancedAccessHint: 'Contornos más visibles, más ayudas, sin atajos de una sola tecla (S, M, B…).',
     proMode: 'Modo Pro',
     proModeHint: 'Muestra las herramientas avanzadas: color de los subtítulos.',
     soundsHint: 'Al terminar una tarea larga, y con los mensajes.',

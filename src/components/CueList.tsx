@@ -16,7 +16,7 @@ import { collectIssues, cps, cueAt, nextCueIndex, type IssueKind } from '../lib/
 import { formatDuration, formatTimecode } from '../lib/time';
 import type { Cue, Settings } from '../lib/types';
 import { player, usePlayback } from '../store/playback';
-import { useApp } from '../store/store';
+import { sourceLangOf, targetLangOf, useApp } from '../store/store';
 import {
   deleteSelected,
   goToCue,
@@ -84,6 +84,7 @@ function TextEditor({ cue, field }: { cue: Cue; field: 'text' | 'target' }) {
   return (
     <textarea
       ref={ref}
+      lang={draft ? (lang ?? '') : undefined}
       rows={1}
       data-field={field}
       className={italic ? 'italic' : ''}
@@ -199,6 +200,8 @@ const Row = memo(function Row({ cue, n, alt, active, selected, single, tabStop, 
   };
   // Names for an empty line ("No English yet"): an empty subtitle still shows both languages.
   const sourceName = useApp((s) => (s.translation ? languageName(s.translation.sourceLang ?? s.doc?.lang ?? 'en') : null));
+  const sourceLang = useApp(sourceLangOf);
+  const targetLang = useApp(targetLangOf);
   const edited = field === 'target' ? (cue.target ?? '') : cue.text;
   const speed = Math.round(cps({ ...cue, text: field === 'target' && cue.target ? cue.target : cue.text }));
   const isHi = issues.includes('hi');
@@ -255,7 +258,7 @@ const Row = memo(function Row({ cue, n, alt, active, selected, single, tabStop, 
             </div>
           ) : (
             <div role="gridcell" className={`row-text ${side === 'target' ? 'src' : ''} editable ${cue.text.trim() ? '' : 'empty'}`} onClick={editHere('text')}>
-              {cue.text.trim() ? renderCueText(cue.text).nodes : t.list.emptyIn(sourceName)}
+              {cue.text.trim() ? <span lang={sourceLang}>{renderCueText(cue.text).nodes}</span> : t.list.emptyIn(sourceName)}
             </div>
           )}
           {open && side === 'target' ? (
@@ -264,7 +267,7 @@ const Row = memo(function Row({ cue, n, alt, active, selected, single, tabStop, 
             </div>
           ) : (
             <div role="gridcell" className={`row-text ${side === 'source' ? 'src' : ''} editable ${cue.target ? '' : 'empty'}`} onClick={editHere('target')}>
-              {cue.target ? renderCueText(cue.target).nodes : t.list.emptyTarget}
+              {cue.target ? <span lang={targetLang}>{renderCueText(cue.target).nodes}</span> : t.list.emptyTarget}
             </div>
           )}
         </>
@@ -274,7 +277,7 @@ const Row = memo(function Row({ cue, n, alt, active, selected, single, tabStop, 
         </div>
       ) : (
         <div role="gridcell" className={`row-text editable ${isHi ? 'hi' : ''}`} onClick={editHere('text')}>
-          {renderCueText(cue.text).nodes}
+          <span lang={sourceLang}>{renderCueText(cue.text).nodes}</span>
         </div>
       )}
       {issues.filter((k) => k !== 'hi' || !isHi || !translating).length > 0 && (
@@ -488,7 +491,7 @@ export function CueList() {
       const top = scrollFor(offsets, k, box.scrollTop, box.clientHeight, block);
       if (top === null) return;
       const jump = instant || Math.abs(top - box.scrollTop) > box.clientHeight * 2;
-      box.scrollTo({ top, behavior: jump ? 'auto' : 'smooth' });
+      box.scrollTo({ top, behavior: jump || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       if (!jump) return;
       setView({ top, height: box.clientHeight });
       // Rows on the way were guessed: once the ones drawn there are measured, aim again.
@@ -520,7 +523,7 @@ export function CueList() {
 
   if (!cues) {
     return (
-      <aside className="list" aria-label={t.list.title}>
+      <section className="list" aria-label={t.list.title}>
         <div className="list-empty">
           <DropZone accept={SUBS_ACCEPT} onFile={loadSubs} className="subs" label={t.drop.subs}>
             <FileIcon />
@@ -531,12 +534,12 @@ export function CueList() {
             <span className="hint">{expected ? t.drop.expected(middleEllipsis(expected.name, 40)) : t.drop.subsHint}</span>
           </DropZone>
         </div>
-      </aside>
+      </section>
     );
   }
 
   return (
-    <aside className="list" aria-label={t.list.title}>
+    <section className="list" aria-label={t.list.title}>
       <div className="list-head">
         <span className="list-title">{t.list.title}</span>
         <Pill>{cues.length}</Pill>
@@ -587,7 +590,7 @@ export function CueList() {
           {backIsEdit ? t.list.backToSelected : t.list.backToPlayhead}
         </button>
       )}
-    </aside>
+    </section>
   );
 }
 

@@ -11,7 +11,7 @@ import { isTop } from '../lib/position';
 import { fpsLabel } from '../lib/fps';
 import { formatTimecode, parseUserTime } from '../lib/time';
 import { player, usePlayback } from '../store/playback';
-import { useApp } from '../store/store';
+import { sourceLangOf, targetLangOf, useApp } from '../store/store';
 import { goToBookmark } from '../actions';
 import { LoopButton, TransportButtons } from './TransportButtons';
 
@@ -80,6 +80,8 @@ function Overlay() {
   const display = useApp((s) => s.display);
   const idx = usePlayback((s) => (cues ? cueAt(cues, s.time) : -1));
   const frameRef = useRef<HTMLParagraphElement>(null);
+  const sourceLang = useApp(sourceLangOf);
+  const targetLang = useApp(targetLangOf);
   if (!cues || idx < 0) return null;
   const c = cues[idx];
   const src = renderCueText(c.text);
@@ -87,8 +89,12 @@ function Overlay() {
   const tgt = showTarget ? renderCueText(c.target ?? '') : null;
   return (
     <p ref={frameRef} className={`overlay ${isTop(c) ? 'top' : 'bottom'}`} style={{ fontSize: 'clamp(14px, 2.6vw, 30px)' }}>
-      {translation && display === 'both' && <span className="src">{src.nodes}</span>}
-      {showTarget ? tgt!.nodes : src.nodes}
+      {translation && display === 'both' && (
+        <span className="src" lang={sourceLang}>
+          {src.nodes}
+        </span>
+      )}
+      <span lang={showTarget ? targetLang : sourceLang}>{showTarget ? tgt!.nodes : src.nodes}</span>
     </p>
   );
 }
@@ -307,7 +313,6 @@ function StripSlot() {
 export function Player() {
   const videoUrl = useApp((s) => s.videoUrl);
   const expectedVideo = useApp((s) => s.expectedVideo);
-  const hasDoc = useApp((s) => !!s.doc);
   const videoHandle = useApp((s) => s.videoHandle);
   const loadVideo = useApp((s) => s.loadVideoFile);
   const setVideoDuration = useApp((s) => s.setVideoDuration);
@@ -404,17 +409,18 @@ export function Player() {
           ) : (
             <span className="hint">{expectedVideo ? t.drop.expected(middleEllipsis(expectedVideo.name, 40)) : t.drop.videoHint}</span>
           )}
-          {hasDemo && (expectedVideo ? isDemoVideo(expectedVideo.name) && !videoHandle : !hasDoc) && (
+          {/* The demo project after a reload: its film again. Trying the demo is elsewhere (welcome window, Tools). */}
+          {hasDemo && expectedVideo && isDemoVideo(expectedVideo.name) && !videoHandle && (
             <button
               className="btn"
               onClick={(e) => {
                 // Not the zone's own file picker.
                 e.preventDefault();
                 e.stopPropagation();
-                void openDemo(!!expectedVideo);
+                void openDemo(true);
               }}
             >
-              {expectedVideo ? t.drop.reopen(middleEllipsis(expectedVideo.name, 40)) : t.welcome.demo}
+              {t.drop.reopen(middleEllipsis(expectedVideo.name, 40))}
             </button>
           )}
         </DropZone>

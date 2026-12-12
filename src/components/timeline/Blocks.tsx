@@ -13,7 +13,7 @@ import { viewOf } from '../../lib/translation';
 import type { Cue } from '../../lib/types';
 import { usePlayback } from '../../store/playback';
 import { useSpot } from '../../store/spot';
-import { toolSide, useApp } from '../../store/store';
+import { sourceLangOf, targetLangOf, toolSide, useApp } from '../../store/store';
 import type { DragMode } from './useCueDrag';
 
 const plain = (s: string) => s.replace(/\{\\[^}]*\}|<[^>]+>/g, '');
@@ -50,6 +50,8 @@ export function Blocks({
   const display = useApp((s) => s.display);
   // Checks follow the language edited while translating.
   const side = useApp(toolSide);
+  const sourceLang = useApp(sourceLangOf);
+  const targetLang = useApp(targetLangOf);
   const sel = useMemo(() => new Set(selection), [selection]);
   const issues = useMemo(() => {
     const m = new Set<string>();
@@ -77,6 +79,7 @@ export function Blocks({
             only={isSel && selection.length === 1}
             aria-selected={isSel}
             aria-label={`#${numbers.get(c.id)} ${formatTimecode(c.start)} ${plain(main)}`}
+            lang={main === c.text ? sourceLang : targetLang}
             tabIndex={c.id === tabStopId ? 0 : -1}
             className={`block ${isSel ? 'selected' : ''} ${isHi ? 'hi' : ''} ${issues.has(c.id) ? 'warn' : ''} ${draggingId === c.id ? 'dragging' : ''} ${isTop(c) ? 'top' : ''}`}
             style={{ left: xOf(c.start), width: Math.max(2, ((c.end - c.start) / 1000) * pps) }}
@@ -88,7 +91,11 @@ export function Blocks({
           >
             <span className="block-text" style={{ opacity: dim ? 0.5 : 1 }}>
               {plain(main)}
-              {mode === 'both' && hasTarget && <span className="block-src">{plain(c.text)}</span>}
+              {mode === 'both' && hasTarget && (
+                <span className="block-src" lang={sourceLang}>
+                  {plain(c.text)}
+                </span>
+              )}
             </span>
             <div className="handle l" onPointerDown={(e) => onBlockDown(e, c, 'start')} onPointerMove={onBlockMove} />
             <div className="handle r" onPointerDown={(e) => onBlockDown(e, c, 'end')} onPointerMove={onBlockMove} />

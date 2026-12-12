@@ -9,6 +9,7 @@ import { TopBar } from './components/TopBar';
 import { Player } from './components/Player';
 import { CueList } from './components/CueList';
 import { focusField } from './store/caret';
+import { t } from './i18n';
 import { pressesButton } from './focus';
 import { Timeline } from './components/Timeline';
 import { Dialogs } from './components/Dialogs';
@@ -148,6 +149,8 @@ function useShortcuts() {
         return;
       }
       if (mod) return;
+      // Enhanced accessibility: no shortcut on a letter, digit or sign alone (voice control, slips); Space, Enter, arrows, Delete and Escape stay.
+      if (st.settings.enhancedAccess && e.key.length === 1 && e.key !== ' ') return;
       // Spotting, while playing: Enter held = a subtitle from press to release. Paused, Enter types in
       // the selected subtitle (below).
       if (e.key === 'Enter' && usePlayback.getState().playing) {
@@ -278,6 +281,9 @@ export default function App() {
   useGlobalDrop();
   useSaveShortcut();
   const pageOpen = useProjects((s) => s.pageOpen);
+  const enhanced = useApp((s) => s.settings.enhancedAccess);
+  // For the styles (end of base.css).
+  useEffect(() => void document.documentElement.toggleAttribute('data-enhanced', enhanced), [enhanced]);
   useEffect(() => {
     // Files Subtle was opened with (installed app) come after the last project is restored.
     void initProjects().then(() => {
@@ -293,10 +299,11 @@ export default function App() {
       <SupportBanner />
       {/* Over the editor, which stays loaded (the video keeps playing where it was). */}
       {pageOpen && <ProjectsPage />}
-      <div className="middle">
+      {!pageOpen && <h1 className="visually-hidden">{t.app}</h1>}
+      <main className="middle">
         <Player />
         <CueList />
-      </div>
+      </main>
       <Timeline />
       <Dialogs />
       <ConfirmHost />
@@ -305,6 +312,8 @@ export default function App() {
       <Toaster
         theme="dark"
         position="top-center"
+        // Not its own ⌥T, which is ours (edit the other language).
+        hotkey={['F8']}
         offset={{ top: 60 }}
         closeButton
         toastOptions={{ className: 'app-toast' }}
