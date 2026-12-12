@@ -90,6 +90,7 @@ export const es: Translation = {
     demo: 'Probar la demo',
     ownFiles: 'Abrir mis archivos',
     back: 'Volver a mi proyecto',
+    demoMenuHint: 'Un fragmento corto, en un proyecto aparte',
     demoHint: (credit: string | null) =>
       `La demo: un fragmento corto y sus subtítulos, con algunos errores por corregir.${credit ? ` Película: ${credit}.` : ''}`,
     loading: 'Descargando la demo…',

@@ -5,6 +5,7 @@ import { middleEllipsis } from '../lib/filename';
 import { audit, profileFromSettings } from '../lib/audit';
 import { hasColour } from '../lib/colour';
 import { removeAllColours } from '../actions';
+import { hasDemo, openDemo } from '../store/demo';
 import { useShortenRequest } from '../store/shorten';
 import { canSaveInPlace, isDirty, pickSubtitleFile, pickVideoFile, reopenVideo, saveFile } from '../store/file';
 import { FEATURES } from '../features';
@@ -203,6 +204,8 @@ export function TopBar() {
                 disabled: !video || !decodes,
                 onSelect: () => open('stt'),
               },
+              // Only where the build gives a demo (store/demo.ts).
+              ...(hasDemo ? [{ label: t.welcome.demo, hint: t.welcome.demoMenuHint, onSelect: () => void openDemo() }] : []),
             ],
             uiLanguage,
           )}

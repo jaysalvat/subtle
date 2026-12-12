@@ -92,6 +92,7 @@ export const fr: Translation = {
     demo: 'Essayer la démo',
     ownFiles: 'Ouvrir mes fichiers',
     back: 'Revenir à mon projet',
+    demoMenuHint: 'Un court extrait, dans un projet à part',
     demoHint: (credit: string | null) =>
       `La démo : un court extrait et ses sous-titres, avec quelques erreurs à corriger.${credit ? ` Film : ${credit}.` : ''}`,
     loading: 'Téléchargement de la démo…',

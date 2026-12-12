@@ -87,6 +87,7 @@ export const en = {
     demo: 'Try the demo',
     ownFiles: 'Open my own files',
     back: 'Back to my project',
+    demoMenuHint: 'A short film, in a project of its own',
     demoHint: (credit: string | null) => `The demo: a short film and its subtitles, with a few mistakes to fix.${credit ? ` Film: ${credit}.` : ''}`,
     loading: 'Downloading the demo…',
     failed: 'The demo couldn’t be downloaded. Check your connection.',
